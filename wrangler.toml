@@ -2,6 +2,7 @@ name = "luci-core"
 main = "src/index.js"
 compatibility_date = "2026-12-15"
 compatibility_flags = ["nodejs_compat"]
+keep_vars = true
 workers_dev = false
 
 [[d1_databases]]
