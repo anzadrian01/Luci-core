@@ -1,0 +1,8 @@
+{
+  "slug": "skill-office",
+  "title": "Office and Productivity",
+  "category": "office",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "tags": ["documents", "spreadsheets", "email", "productivity"]
+}
