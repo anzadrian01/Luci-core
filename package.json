@@ -1,0 +1,11 @@
+{
+  "name": "luci-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check src/index.js && node --check src/auth.js && node --check src/providers.js && node --check src/knowledge.js",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}
