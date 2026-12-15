@@ -33,7 +33,7 @@ All `/v1/*` endpoints require `Authorization: Bearer <LUCI_CORE_TOKEN>`.
 
 ## Providers
 
-Supported direct provider APIs: Groq, OpenAI, Anthropic, Gemini, Mistral, DeepSeek, OpenRouter, and Hugging Face Router. Each provider key is configured as a Worker secret, never committed to Git. Calls run concurrently with per-provider timeouts and return separate provider results; no provider is silently substituted.
+Supported providers: Cloudflare AI Gateway, plus direct Groq, OpenAI, Anthropic, Gemini, Mistral, DeepSeek, OpenRouter, and Hugging Face Router. Each provider key is configured as a Worker secret, never committed to Git. Calls run concurrently with per-provider timeouts and return separate provider results; no provider is silently substituted.
 
 ## Setup
 
@@ -57,7 +57,7 @@ Supported direct provider APIs: Groq, OpenAI, Anthropic, Gemini, Mistral, DeepSe
 
 Add at least two of the following provider secrets to the `luci-core` Worker to use multi-AI calls. Add a third if you want the reviewer-plus-synthesizer mode.
 
-- `GROQ_API_KEY`
+- `CF_AI_GATEWAY_TOKEN` (Cloudflare AI Gateway; account and gateway ID are non-secret Worker variables)\n- `GROQ_API_KEY`
 - `OPENAI_API_KEY`
 - `ANTHROPIC_API_KEY`
 - `GEMINI_API_KEY`
