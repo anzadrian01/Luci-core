@@ -1,4 +1,5 @@
 const PROVIDERS = {
+  "cloudflare-gateway": { secret: "CF_AI_GATEWAY_TOKEN", kind: "cloudflare-gateway", defaultModel: "groq/openai/gpt-oss-20b" },
   groq: { secret: "GROQ_API_KEY", kind: "openai", url: "https://api.groq.com/openai/v1/chat/completions", defaultModel: "llama-3.3-70b-versatile" },
   openai: { secret: "OPENAI_API_KEY", kind: "openai", url: "https://api.openai.com/v1/chat/completions", defaultModel: "gpt-4.1-mini" },
   anthropic: { secret: "ANTHROPIC_API_KEY", kind: "anthropic", url: "https://api.anthropic.com/v1/messages", defaultModel: "claude-3-5-haiku-latest" },
@@ -35,6 +36,17 @@ export async function callProvider(env, selection, prompt, options = {}) {
         method: "POST",
         headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
         body: JSON.stringify({ model, max_tokens: maxTokens, temperature, messages: [{ role: "user", content: prompt }] }),
+        signal: AbortSignal.timeout(60000)
+      });
+    } else if (config.kind === "cloudflare-gateway") {
+      const accountId = String(env.CF_AI_GATEWAY_ACCOUNT_ID || "").trim();
+      const gatewayId = String(env.CF_AI_GATEWAY_ID || "").trim();
+      if (!accountId || !gatewayId) return { ok: false, provider, model, error: "Set CF_AI_GATEWAY_ACCOUNT_ID and CF_AI_GATEWAY_ID on luci-core." };
+      const endpoint = "https://gateway.ai.cloudflare.com/v1/" + encodeURIComponent(accountId) + "/" + encodeURIComponent(gatewayId) + "/compat/chat/completions";
+      response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "content-type": "application/json", "cf-aig-authorization": "Bearer " + apiKey },
+        body: JSON.stringify({ model, messages: [{ role: "user", content: prompt }], max_tokens: maxTokens, temperature }),
         signal: AbortSignal.timeout(60000)
       });
     } else if (config.kind === "gemini") {
