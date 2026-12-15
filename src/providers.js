@@ -3,7 +3,7 @@ const PROVIDERS = {
   groq: { secret: "GROQ_API_KEY", kind: "openai", url: "https://api.groq.com/openai/v1/chat/completions", defaultModel: "llama-3.3-70b-versatile" },
   openai: { secret: "OPENAI_API_KEY", kind: "openai", url: "https://api.openai.com/v1/chat/completions", defaultModel: "gpt-4.1-mini" },
   anthropic: { secret: "ANTHROPIC_API_KEY", kind: "anthropic", url: "https://api.anthropic.com/v1/messages", defaultModel: "claude-3-5-haiku-latest" },
-  gemini: { secret: "GEMINI_API_KEY", kind: "gemini", url: "https://generativelanguage.googleapis.com/v1beta/models/", defaultModel: "gemini-2.5-flash" },
+  gemini: { secret: "GEMINI_API_KEY", kind: "gemini", url: "https://generativelanguage.googleapis.com/v1beta/models/", defaultModel: "gemini-3.5-flash-lite" },
   mistral: { secret: "MISTRAL_API_KEY", kind: "openai", url: "https://api.mistral.ai/v1/chat/completions", defaultModel: "mistral-small-latest" },
   deepseek: { secret: "DEEPSEEK_API_KEY", kind: "openai", url: "https://api.deepseek.com/chat/completions", defaultModel: "deepseek-chat" },
   openrouter: { secret: "OPENROUTER_API_KEY", kind: "openai", url: "https://openrouter.ai/api/v1/chat/completions", defaultModel: "openai/gpt-4.1-mini" },
