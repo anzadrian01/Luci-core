@@ -1,0 +1,19 @@
+{
+  "slug": "vercel-react-best-practices",
+  "title": "Vercel React Best Practices",
+  "category": "coding",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "source": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices",
+  "publisher": "Vercel Engineering",
+  "license": "MIT",
+  "tags": [
+    "vercel",
+    "react",
+    "nextjs",
+    "performance",
+    "frontend",
+    "coding"
+  ],
+  "status": "reviewed-instructions-only"
+}
