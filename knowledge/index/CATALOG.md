@@ -12,6 +12,7 @@
 ## Initial skills
 
 - `skill-coding`: code inspection, safe changes, testing and deployment reporting.
+  - `vercel-react-best-practices`: Vercel React/Next.js performance guidance; upstream source `vercel-labs/agent-skills`, MIT.
 - `skill-office`: documents, spreadsheets, email and office work.
 - `skill-research`: source discovery, date comparison and fact verification.
 - `skill-social-media`: content planning and publishing review.
