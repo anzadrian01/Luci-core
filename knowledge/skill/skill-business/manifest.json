@@ -1,0 +1,8 @@
+{
+  "slug": "skill-business",
+  "title": "Business Operations",
+  "category": "business",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "tags": ["operations", "planning", "finance", "customers"]
+}
