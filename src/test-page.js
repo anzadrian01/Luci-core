@@ -40,7 +40,15 @@ footer{color:#8292ad;font-size:12px;margin-top:22px}
 <h3 id="skillTitle">No skill selected</h3><p id="skillDescription" class="muted"></p><pre id="skillContent">Skill instructions will appear here.</pre>
 </section>
 <section class="panel">
-<div class="eyebrow">02 / AI execution</div><h2>Run a coding task</h2><p class="muted">This sends the selected skill and your task to two configured providers through Core's protected skill runner.</p>
+<div class="eyebrow">02 / Individual provider test</div><h2>Test one AI provider</h2>
+<p class="muted">Run one provider by itself. This does not require a second provider and does not run the skill panel.</p>
+<div class="row"><div class="field"><label for="singleProvider">Provider</label><select id="singleProvider">
+<option value="gemini">Gemini</option><option value="groq">Groq</option><option value="cloudflare-gateway">Cloudflare AI Gateway</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="mistral">Mistral</option><option value="deepseek">DeepSeek</option><option value="openrouter">OpenRouter</option><option value="huggingface">Hugging Face</option>
+</select></div><button id="testSingle">Test selected provider</button></div>
+<pre id="singleOutput">Individual provider result will appear here.</pre>
+</section>
+<section class="panel">
+<div class="eyebrow">03 / AI execution</div><h2>Run a coding task</h2><p class="muted">This sends the selected skill and your task to two configured providers through Core's protected skill runner.</p>
 <div class="row">
 <div class="field"><label for="providerA">AI provider 1</label><select id="providerA"><option value="cloudflare-gateway">Cloudflare AI Gateway</option><option value="groq">Groq</option><option value="openai">OpenAI</option><option value="gemini">Gemini</option><option value="anthropic">Anthropic</option><option value="mistral">Mistral</option><option value="deepseek">DeepSeek</option><option value="openrouter">OpenRouter</option><option value="huggingface">Hugging Face</option></select></div>
 <div class="field"><label for="providerB">AI provider 2</label><select id="providerB"><option value="groq">Groq</option><option value="cloudflare-gateway">Cloudflare AI Gateway</option><option value="openai">OpenAI</option><option value="gemini">Gemini</option><option value="anthropic">Anthropic</option><option value="mistral">Mistral</option><option value="deepseek">DeepSeek</option><option value="openrouter">OpenRouter</option><option value="huggingface">Hugging Face</option></select></div>
@@ -87,6 +95,15 @@ const s=data.skill;$("skillTitle").textContent=s.title;$("skillDescription").tex
 Array.from($("skills").children).forEach(card=>card.classList.toggle("active",card.querySelector("strong")&&card.querySelector("strong").textContent===s.title));
 }catch(e){showError("skillContent",e)}
 }
+async function testSingle(){
+const provider=$("singleProvider").value;
+const button=$("testSingle");button.disabled=true;$("singleOutput").textContent="Testing "+provider+"…";
+try{
+const result=await request("/v1/ai/test",{method:"POST",body:JSON.stringify({provider:{provider},prompt:"Reply exactly: "+provider.toUpperCase()+" OK",max_tokens:100,temperature:0})});
+$("singleOutput").textContent=JSON.stringify(result,null,2);
+}catch(e){$("singleOutput").textContent="Provider test failed: "+e.message}
+finally{button.disabled=false}
+}
 async function run(){
 const a=$("providerA").value,b=$("providerB").value;
 if(a===b){$("output").textContent="Choose two different providers.";return}
@@ -98,7 +115,7 @@ $("output").textContent=JSON.stringify(result,null,2);
 }catch(e){$("output").textContent="Skill run failed: "+e.message}
 finally{button.disabled=false}
 }
-$("connect").addEventListener("click",loadSkills);$("run").addEventListener("click",run);$("token").addEventListener("keydown",e=>{if(e.key==="Enter")loadSkills()});
+$("connect").addEventListener("click",loadSkills);$("testSingle").addEventListener("click",testSingle);$("run").addEventListener("click",run);$("token").addEventListener("keydown",e=>{if(e.key==="Enter")loadSkills()});
 health();
 })();
 </script></body></html>`;
