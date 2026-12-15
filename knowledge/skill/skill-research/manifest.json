@@ -1,0 +1,8 @@
+{
+  "slug": "skill-research",
+  "title": "Research and Verification",
+  "category": "research",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "tags": ["research", "verification", "sources", "citations"]
+}
