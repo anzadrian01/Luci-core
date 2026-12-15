@@ -1,0 +1,8 @@
+{
+  "slug": "skill-coding",
+  "title": "Coding and Software Workshop",
+  "category": "development",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "tags": ["coding", "debugging", "testing", "git", "deployment"]
+}
