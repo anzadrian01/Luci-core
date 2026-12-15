@@ -1,6 +1,6 @@
 const PROVIDERS = {
   "cloudflare-gateway": { secret: "CF_AI_GATEWAY_TOKEN", kind: "cloudflare-gateway", defaultModel: "groq/openai/gpt-oss-20b" },
-  groq: { secret: "GROQ_API_KEY", kind: "openai", url: "https://api.groq.com/openai/v1/chat/completions", defaultModel: "llama-3.3-70b-versatile" },
+  groq: { secret: "GROQ_API_KEY", kind: "openai", url: "https://api.groq.com/openai/v1/chat/completions", defaultModel: "openai/gpt-oss-120b" },
   openai: { secret: "OPENAI_API_KEY", kind: "openai", url: "https://api.openai.com/v1/chat/completions", defaultModel: "gpt-4.1-mini" },
   anthropic: { secret: "ANTHROPIC_API_KEY", kind: "anthropic", url: "https://api.anthropic.com/v1/messages", defaultModel: "claude-3-5-haiku-latest" },
   gemini: { secret: "GEMINI_API_KEY", kind: "gemini", url: "https://generativelanguage.googleapis.com/v1beta/models/", defaultModel: "gemini-3.5-flash-lite" },
