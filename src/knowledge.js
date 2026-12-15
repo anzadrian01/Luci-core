@@ -4,6 +4,7 @@ import skillResearch from "../knowledge/skill/skill-research/SKILL.md";
 import skillSocial from "../knowledge/skill/skill-social-media/SKILL.md";
 import skillBusiness from "../knowledge/skill/skill-business/SKILL.md";
 import skillSecretary from "../knowledge/skill/skill-secretary/SKILL.md";
+import vercelReactBestPractices from "../knowledge/skill/skill-coding/vercel-react-best-practices/SKILL.md";
 import faqDocs from "../knowledge/faq/FAQ.md";
 import wikiDocs from "../knowledge/wiki/ARCHITECTURE.md";
 import indexDocs from "../knowledge/index/CATALOG.md";
@@ -12,6 +13,7 @@ import recentInstructions from "../knowledge/recent-instructions/2026-12-15-know
 
 export const REPOSITORY_KNOWLEDGE = [
   { kind: "skill", slug: "skill-coding", title: "Coding and Software Workshop", description: "Plan, inspect, patch, test and document software changes safely.", content: skillCoding, source_uri: "knowledge/skill/skill-coding/SKILL.md" },
+  { kind: "skill", slug: "vercel-react-best-practices", title: "Vercel React Best Practices", description: "Vercel Engineering guidance for React and Next.js performance, rendering, data fetching and bundle optimization.", content: vercelReactBestPractices, source_uri: "knowledge/skill/skill-coding/vercel-react-best-practices/SKILL.md" },
   { kind: "skill", slug: "skill-office", title: "Office and Productivity", description: "Documents, spreadsheets, email, schedules and structured office tasks.", content: skillOffice, source_uri: "knowledge/skill/skill-office/SKILL.md" },
   { kind: "skill", slug: "skill-research", title: "Research and Verification", description: "Multi-source research, evidence grading and uncertainty handling.", content: skillResearch, source_uri: "knowledge/skill/skill-research/SKILL.md" },
   { kind: "skill", slug: "skill-social-media", title: "Social Media Operations", description: "Content planning, platform-specific writing and post review.", content: skillSocial, source_uri: "knowledge/skill/skill-social-media/SKILL.md" },
