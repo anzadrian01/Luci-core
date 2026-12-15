@@ -1,6 +1,17 @@
 import { hasCoreAccess, coreAuthConfigured } from "./auth.js";
 import { providerStatus, runPanel, runConsensus } from "./providers.js";
 import { REPOSITORY_KNOWLEDGE, syncRepositoryKnowledge, searchKnowledge, listKnowledge, getKnowledgeItem, saveKnowledgeItem } from "./knowledge.js";
+let repositorySyncPromise = null;
+async function ensureRepositoryKnowledge(db) {
+  if (!repositorySyncPromise) {
+    repositorySyncPromise = syncRepositoryKnowledge(db).catch(error => {
+      repositorySyncPromise = null;
+      throw error;
+    });
+  }
+  return repositorySyncPromise;
+}
+
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status,
@@ -34,6 +45,7 @@ async function skillRun(env, body) {
   const db = requireDatabase(env);
   const slug = text(body.skill || body.slug, 100).trim();
   if (!slug) throw new Error("skill is required.");
+  await ensureRepositoryKnowledge(db);
   const skill = await getKnowledgeItem(db, slug);
   if (!skill || skill.kind !== "skill" || skill.status !== "active") throw new Error("Active skill not found: " + slug);
   const task = validPrompt(body.task || body.prompt);
@@ -71,6 +83,7 @@ export default {
     try {
       if (path === "/v1/status" && method === "GET") {
         const db = requireDatabase(env);
+        await ensureRepositoryKnowledge(db);
         const table = await db.prepare("SELECT COUNT(*) AS total FROM knowledge_items WHERE status='active'").first();
         return json({
           ok: true,
@@ -96,12 +109,16 @@ export default {
       }
 
       if (path === "/v1/skills" && method === "GET") {
-        return json({ items: await skillList(requireDatabase(env)) });
+        const db = requireDatabase(env);
+        await ensureRepositoryKnowledge(db);
+        return json({ items: await skillList(db) });
       }
 
       if (path.startsWith("/v1/skills/") && method === "GET") {
         const slug = decodeURIComponent(path.slice("/v1/skills/".length));
-        const item = await getKnowledgeItem(requireDatabase(env), slug);
+        const db = requireDatabase(env);
+        await ensureRepositoryKnowledge(db);
+        const item = await getKnowledgeItem(db, slug);
         if (!item || item.kind !== "skill" || item.status !== "active") return json({ error: "Skill not found." }, 404);
         return json({ skill: item });
       }
@@ -114,6 +131,7 @@ export default {
 
       if (path === "/v1/knowledge/status" && method === "GET") {
         const db = requireDatabase(env);
+        await ensureRepositoryKnowledge(db);
         const rows = await db.prepare("SELECT kind,COUNT(*) AS count FROM knowledge_items WHERE status='active' GROUP BY kind").all();
         return json({ ok: true, counts: rows.results || [], repository_items: REPOSITORY_KNOWLEDGE.length });
       }
