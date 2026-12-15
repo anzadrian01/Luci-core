@@ -1,5 +1,5 @@
 import { hasCoreAccess, coreAuthConfigured } from "./auth.js";
-import { providerStatus, runPanel, runConsensus } from "./providers.js";
+import { providerStatus, callProvider, runPanel, runConsensus } from "./providers.js";
 import { REPOSITORY_KNOWLEDGE, syncRepositoryKnowledge, searchKnowledge, listKnowledge, getKnowledgeItem, saveKnowledgeItem } from "./knowledge.js";
 import { TEST_PAGE } from "./test-page.js";
 let repositorySyncPromise = null;
@@ -96,6 +96,14 @@ export default {
           knowledge: { configured: true, active_items: Number(table?.total || 0), repository_catalog_items: REPOSITORY_KNOWLEDGE.length },
           providers: providerStatus(env)
         });
+      }
+
+      if (path === "/v1/ai/test" && method === "POST") {
+        const body = await readBody(request);
+        const prompt = validPrompt(body.prompt);
+        if (!body.provider || typeof body.provider !== "object") throw new Error("provider selection is required.");
+        const result = await callProvider(env, body.provider, prompt, await providerOptions(body));
+        return json(result, result.ok ? 200 : 502);
       }
 
       if (path === "/v1/ai/panel" && method === "POST") {
