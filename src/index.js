@@ -1,6 +1,7 @@
 import { hasCoreAccess, coreAuthConfigured } from "./auth.js";
 import { providerStatus, runPanel, runConsensus } from "./providers.js";
 import { REPOSITORY_KNOWLEDGE, syncRepositoryKnowledge, searchKnowledge, listKnowledge, getKnowledgeItem, saveKnowledgeItem } from "./knowledge.js";
+import { TEST_PAGE } from "./test-page.js";
 let repositorySyncPromise = null;
 async function ensureRepositoryKnowledge(db) {
   if (!repositorySyncPromise) {
@@ -71,6 +72,9 @@ export default {
     const path = url.pathname.replace(/\/$/, "") || "/";
     const method = request.method.toUpperCase();
 
+    if (method === "GET" && path === "/test") {
+      return new Response(TEST_PAGE, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'" } });
+    }
     if (method === "GET" && path === "/healthz") {
       return json({ ok: true, service: "luci-core", timestamp: new Date().toISOString() });
     }
