@@ -3,6 +3,10 @@ main = "src/index.js"
 compatibility_date = "2026-12-15"
 compatibility_flags = ["nodejs_compat"]
 keep_vars = true
+
+[vars]
+CF_AI_GATEWAY_ACCOUNT_ID = "9c00a77f3c622cb3f7b5a0255dee367c"
+CF_AI_GATEWAY_ID = "luci-main"
 workers_dev = false
 
 [[d1_databases]]
