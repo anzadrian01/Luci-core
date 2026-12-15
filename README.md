@@ -20,6 +20,7 @@ The Core Worker binds only to the existing knowledge database through `KNOWLEDGE
 ## API
 
 - `GET /healthz` — public health check only.
+- `GET /test` — standalone browser test bench; enter the Core token manually to test protected knowledge and two-provider skill execution.
 - `GET /v1/status` — configured provider and knowledge status.
 - `GET /v1/skills` and `GET /v1/skills/:slug`.
 - `POST /v1/skills/run` — execute one skill using two or three selected AI providers.
