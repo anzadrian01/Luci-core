@@ -1,0 +1,29 @@
+name = "luci-core"
+main = "src/index.js"
+compatibility_date = "2026-12-15"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+
+[[d1_databases]]
+binding = "KNOWLEDGE_DB"
+database_name = "luci-id"
+database_id = "e8f35547-f285-4421-9591-7ba4bec38e51"
+migrations_dir = "migrations"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = false
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+persist = true
+
+[observability.traces]
+enabled = true
+persist = true
+head_sampling_rate = 0.1
