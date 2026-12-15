@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check src/index.js && node --check src/auth.js && node --check src/providers.js && node --check src/knowledge.js",
+    "check": "node --check src/index.js && node --check src/auth.js && node --check src/providers.js && node --check src/knowledge.js && node --check src/test-page.js",
     "deploy": "wrangler deploy"
   },
-  "devDependencies": { "wrangler": "^4.0.0" }
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
 }
