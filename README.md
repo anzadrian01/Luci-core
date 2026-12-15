@@ -51,3 +51,34 @@ Supported direct provider APIs: Groq, OpenAI, Anthropic, Gemini, Mistral, DeepSe
 - CORS is not opened to arbitrary browser origins.
 - Imported skill scripts are not run. No shell, eval, dynamic imports, or arbitrary code execution is provided.
 - Skill content is bounded before it is passed into model prompts.
+
+
+## Provider secret names
+
+Add at least two of the following provider secrets to the `luci-core` Worker to use multi-AI calls. Add a third if you want the reviewer-plus-synthesizer mode.
+
+- `GROQ_API_KEY`
+- `OPENAI_API_KEY`
+- `ANTHROPIC_API_KEY`
+- `GEMINI_API_KEY`
+- `MISTRAL_API_KEY`
+- `DEEPSEEK_API_KEY`
+- `OPENROUTER_API_KEY`
+- `HF_TOKEN`
+
+The same `LUCI_CORE_TOKEN` value must be added as a secret to both `luci-core` and `offic8luci`. It authenticates calls across the private Worker Service Binding. Do not commit it to this repository or include it in browser code.
+
+## Main LUCI proxy routes
+
+After the `LUCI_CORE` Service Binding and matching secret are configured on the main Worker, authenticated main-LUCI sessions can call:
+
+- `GET /api/core/status`
+- `GET /api/core/skills`
+- `POST /api/core/skills/run`
+- `POST /api/core/ai/panel`
+- `POST /api/core/ai/consensus`
+- `GET /api/core/knowledge/search?q=...`
+- `GET/POST /api/core/knowledge/items`
+- `GET/PUT/DELETE /api/core/knowledge/items/:slug`
+
+The existing legacy `/api/skills` and `/api/skills/run` routes are retained unchanged for compatibility.
