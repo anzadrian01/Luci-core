@@ -110,7 +110,7 @@ export async function saveKnowledgeItem(db, input, existing = null) {
   await db.prepare(
     "INSERT INTO knowledge_items(id,kind,slug,title,description,content,source_type,source_uri,version,status,metadata_json,created_at,updated_at) " +
     "VALUES(?,?,?,?,?,?,'manual',NULL,?,?,?,?,?) " +
-    "ON CONFLICT(slug) DO UPDATE SET kind=excluded.kind,title=excluded.title,description=excluded.description,content=excluded.content,version=excluded.version,status=excluded.status,metadata_json=excluded.metadata_json,updated_at=excluded.updated_at"
+    "ON CONFLICT(slug) DO UPDATE SET kind=excluded.kind,title=excluded.title,description=excluded.description,content=excluded.content,source_type='manual',source_uri=NULL,version=excluded.version,status=excluded.status,metadata_json=excluded.metadata_json,updated_at=excluded.updated_at"
   ).bind(id,kind,slug,title,description,content,version,status,metadata,timestamp,timestamp).run();
   await db.prepare("DELETE FROM knowledge_chunks WHERE item_id=?").bind(id).run();
   const chunks = splitChunks(content);
