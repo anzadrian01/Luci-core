@@ -1,0 +1,8 @@
+{
+  "slug": "skill-secretary",
+  "title": "Executive Secretary",
+  "category": "coordination",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "tags": ["secretary", "delegation", "orchestration", "synthesis"]
+}
