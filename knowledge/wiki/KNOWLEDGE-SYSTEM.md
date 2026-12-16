@@ -20,9 +20,11 @@ The repository also has supporting `structure/` and `recent-instructions/` colle
 
 ## Source, synchronization, and retrieval
 
-- GitHub Markdown files are the maintained source of truth for repository-owned knowledge.
+- GitHub Markdown files are the maintained source for repository-seeded knowledge.
 - The Core Worker imports an explicit set of repository documents and synchronizes them into `luci-id`.
-- Synchronization creates or updates active knowledge records and retrieval chunks. It does not overwrite records marked as manually authored.
+- Synchronization creates or updates repository-owned records and retrieval chunks. It deliberately skips manually managed records.
+- Identity (`luci-identity`) and permanent instructions (`permanent-instructions`) are protected runtime records. Once revised through the revision manager, the approved D1 record is the active live version; the checked-in Markdown file remains the repository baseline until separately updated.
+- Manual overrides must never be silently overwritten by repository synchronization. Exporting or mirroring an approved runtime revision back to GitHub is a separate operation and must be reported separately.
 - Adding a file to GitHub or mentioning it in the catalog does not, by itself, make it retrievable. The file must also be included in the Core repository import/sync catalog, and synchronization must succeed.
 - The Core API provides protected routes for knowledge status, listing, item retrieval, search, and synchronization. All `/v1/*` routes require the Core bearer token.
 - Current search is keyword-based database matching against title, description, and content. Do not describe it as vector or semantic search unless that capability is separately implemented.
@@ -37,6 +39,10 @@ When Adrian asks a question or assigns a task:
 4. Use the Index to discover entries; use the canonical Skill, Common Knowledge, or Wiki record for the actual instructions or reference.
 5. Combine relevant knowledge sources when needed, while resolving conflicts using the current approved instructions and security rules.
 6. A skill describes how to work; it does not itself grant tools, permissions, credentials, or the ability to execute scripts.
+
+## Revision history and protected records
+
+LUCI Core stores before/after snapshots and lifecycle metadata in `knowledge_item_revisions`. Changes to `luci-identity` and `permanent-instructions` remain pending until Adrian explicitly approves the exact revision. Rejection leaves the active record unchanged. Restoring an older version creates a new revision; it does not erase history. Deletion is an archive operation and protected-record deletion requires approval. See `knowledge/wiki/IDENTITY-AND-INSTRUCTION-REVISIONS.md` for the API contract.
 
 ## Honest reporting
 
