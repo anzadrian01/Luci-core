@@ -18,5 +18,7 @@
 - `skill-social-media`: content planning and publishing review.
 - `skill-business`: business operations and decision support.
 - `skill-secretary`: delegation, coordination and synthesis.
+- `skill-video`: video creation and production workflows.
+  - `make-the-film`: end-to-end short-film and motion-piece workflow with original rendering, synchronized picture and sound, workprint review and delivery verification; upstream source `JamesDimachkie/make-the-film`, Apache-2.0. Includes `TOOLING.md` for rendering, GPU and FFmpeg reference.
 
 New skill groups should be added as separate folders with their own `SKILL.md` and `manifest.json`.
