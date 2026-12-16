@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check src/index.js && node --check src/auth.js && node --check src/providers.js && node --check src/knowledge.js && node --check src/test-page.js",
+    "check": "node --check src/index.js && node --check src/auth.js && node --check src/providers.js && node --check src/knowledge.js && node --check src/revisions.js && node --check src/test-page.js",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
