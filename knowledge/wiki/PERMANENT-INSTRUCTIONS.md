@@ -23,8 +23,10 @@ When Adrian gives a durable instruction:
 4. Update `knowledge/index/CATALOG.md` when adding a new wiki page or changing the knowledge navigation.
 5. Ensure the page is included in `src/knowledge.js` as a repository knowledge source. A wiki file that is not imported there will not be included in the current repository-to-D1 sync.
 6. Commit the changes to the LUCI Core repository on the intended branch. Report the exact page and whether the commit succeeded.
-7. Ensure the updated Core Worker is deployed and run the authenticated knowledge synchronization. Verify the sync result and, where possible, retrieve the updated wiki entry from the knowledge API.
-8. Tell Adrian separately what was saved and whether it is live and retrievable in `luci-id`. Never describe a GitHub commit as a completed database sync.
+7. For `luci-identity` and `permanent-instructions`, create a revision through the Core revision API. Show Adrian the exact before/after content and reason. Do not activate the change until Adrian explicitly approves that exact revision. Rejection must leave the active version unchanged.
+8. Preserve revision history. Deletion must be a soft archive; restoration must create a new revision. Never physically erase prior versions during ordinary management.
+9. After approval, verify the active record and revision state through the knowledge API. If the change also needs to be mirrored into GitHub, commit that separately and verify the commit; do not confuse D1 activation with GitHub publication.
+10. Tell Adrian what was proposed, approved/rejected, activated, and mirrored. State any pending deployment, sync, or GitHub step honestly.
 
 ## If a required capability is unavailable
 
@@ -34,11 +36,20 @@ Never fabricate a commit, deployment, synchronization result, database record, o
 
 ## Source of truth and precedence
 
-- The version-controlled canonical wiki page is the durable source for repository-managed operating instructions.
+- GitHub Markdown is the maintained baseline for repository-seeded wiki guidance.
+- For protected identity and permanent-instruction records managed through the revision API, the approved D1 revision is the active runtime version. A GitHub mirror is a separate publication step.
 - `knowledge/index/CATALOG.md` is navigation, not a substitute for the instruction itself.
 - Conversation history is not a substitute for saving a permanent instruction.
 - Newer explicit instructions from Adrian may amend or supersede older user instructions, subject to platform safety requirements, security boundaries, and tool permissions.
 - Do not delete historical context unnecessarily; revise the active rule and record its scope or supersession when useful.
+
+## Protected revision rules
+
+- The protected record slugs are `luci-identity` and `permanent-instructions`.
+- A proposed revision must include a reason and complete before/after snapshots.
+- Adrian alone approves or rejects protected revisions. LUCI can draft and explain, but cannot infer consent from silence or from a general instruction to implement the feature.
+- An approved revision becomes active; a rejected revision does not change active content.
+- Rollback creates a new revision from a prior snapshot. History is never silently rewritten.
 
 ## Applying saved instructions
 
