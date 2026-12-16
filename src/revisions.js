@@ -20,7 +20,7 @@ async function nextRevisionNumber(db, slug) {
 
 async function applySnapshot(db, slug, after, current) {
   if (!after) {
-    await db.prepare("UPDATE knowledge_items SET status='archived',updated_at=? WHERE slug=?").bind(now(), slug).run();
+    await db.prepare("UPDATE knowledge_items SET status='archived',source_type='manual',source_uri=NULL,updated_at=? WHERE slug=?").bind(now(), slug).run();
     return null;
   }
   const currentVersion = Number.parseInt(current?.version || "0", 10) || 0;
