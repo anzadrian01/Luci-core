@@ -1,6 +1,7 @@
 import { hasCoreAccess, coreAuthConfigured } from "./auth.js";
 import { providerStatus, callProvider, runPanel, runConsensus } from "./providers.js";
-import { REPOSITORY_KNOWLEDGE, syncRepositoryKnowledge, searchKnowledge, listKnowledge, getKnowledgeItem, saveKnowledgeItem } from "./knowledge.js";
+import { REPOSITORY_KNOWLEDGE, syncRepositoryKnowledge, searchKnowledge, listKnowledge, getKnowledgeItem } from "./knowledge.js";
+import { createKnowledgeRevision, listKnowledgeRevisions, approveKnowledgeRevision, rejectKnowledgeRevision, restoreKnowledgeRevision } from "./revisions.js";
 import { TEST_PAGE } from "./test-page.js";
 let repositorySyncPromise = null;
 async function ensureRepositoryKnowledge(db) {
@@ -175,25 +176,59 @@ export default {
 
       if (path === "/v1/knowledge/items" && method === "POST") {
         const body = await readBody(request);
-        const item = await saveKnowledgeItem(requireDatabase(env), body);
-        return json({ ok: true, item }, 201);
+        const db = requireDatabase(env);
+        const item = await createKnowledgeRevision(db, body, null, { actor: body.created_by || "luci" });
+        return json({ ok: true, revision: item, pending_approval: item?.state === "pending_approval" }, item?.state === "pending_approval" ? 202 : 201);
       }
 
       if (path.startsWith("/v1/knowledge/items/")) {
-        const slug = decodeURIComponent(path.slice("/v1/knowledge/items/".length));
+        const parts = path.slice("/v1/knowledge/items/".length).split("/").map(decodeURIComponent);
+        const slug = parts[0];
         if (!slug || slug.includes("/")) return json({ error: "Invalid item slug." }, 400);
         const db = requireDatabase(env);
+
+        if (parts[1] === "revisions" && parts.length === 2 && method === "GET") {
+          return json({ revisions: await listKnowledgeRevisions(db, slug) });
+        }
+        if (parts[1] === "revisions" && parts.length === 2 && method === "POST") {
+          const body = await readBody(request);
+          const existing = await getKnowledgeItem(db, slug);
+          const revision = await createKnowledgeRevision(db, { ...body, slug }, existing, { actor: body.created_by || "luci" });
+          return json({ ok: true, revision, pending_approval: revision?.state === "pending_approval" }, revision?.state === "pending_approval" ? 202 : 201);
+        }
+        if (parts[1] === "revisions" && parts.length === 4 && method === "POST") {
+          const revisionId = parts[2];
+          const action = parts[3];
+          const body = await readBody(request);
+          if (action === "approve") {
+            const revision = await approveKnowledgeRevision(db, slug, revisionId, body);
+            return json({ ok: true, revision, active: revision?.state === "active" });
+          }
+          if (action === "reject") {
+            const revision = await rejectKnowledgeRevision(db, slug, revisionId, body);
+            return json({ ok: true, revision, rejected: revision?.state === "rejected" });
+          }
+          if (action === "restore") {
+            const revision = await restoreKnowledgeRevision(db, slug, revisionId, body);
+            return json({ ok: true, revision, pending_approval: revision?.state === "pending_approval" }, revision?.state === "pending_approval" ? 202 : 201);
+          }
+          return json({ error: "Unknown revision action." }, 404);
+        }
+
         const existing = await getKnowledgeItem(db, slug);
-        if (!existing) return json({ error: "Knowledge item not found." }, 404);
-        if (method === "GET") return json({ item: existing });
+        if (method === "GET") {
+          if (!existing) return json({ error: "Knowledge item not found." }, 404);
+          return json({ item: existing });
+        }
         if (method === "PUT") {
           const body = await readBody(request);
-          const item = await saveKnowledgeItem(db, { ...body, slug: body.slug || slug }, existing);
-          return json({ ok: true, item });
+          const revision = await createKnowledgeRevision(db, { ...body, slug }, existing, { actor: body.created_by || "luci" });
+          return json({ ok: true, revision, pending_approval: revision?.state === "pending_approval" }, revision?.state === "pending_approval" ? 202 : 201);
         }
         if (method === "DELETE") {
-          await db.prepare("UPDATE knowledge_items SET status='archived',updated_at=? WHERE slug=?").bind(new Date().toISOString(), slug).run();
-          return json({ ok: true, archived: true, slug });
+          if (!existing) return json({ error: "Knowledge item not found." }, 404);
+          const revision = await createKnowledgeRevision(db, { slug, operation: "delete", change_reason: "Delete requested" }, existing, { actor: "luci" });
+          return json({ ok: true, revision, pending_approval: revision?.state === "pending_approval" }, revision?.state === "pending_approval" ? 202 : 200);
         }
       }
 
