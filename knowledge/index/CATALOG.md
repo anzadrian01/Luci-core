@@ -7,7 +7,8 @@
 - `wiki/`: longer technical and operating reference pages.
   - `ARCHITECTURE.md`: Core Worker responsibilities and boundaries.
   - `KNOWLEDGE-SYSTEM.md`: the `luci-id` knowledge domains, repository sync, retrieval behavior and LUCI operating rules.
-  - `PERMANENT-INSTRUCTIONS.md`: standing policy requiring LUCI to save durable instructions to the canonical wiki, register and sync them, and report verification honestly.
+  - `PERMANENT-INSTRUCTIONS.md`: standing policy for saving and applying durable instructions, including approval and revision safeguards.
+  - `IDENTITY-AND-INSTRUCTION-REVISIONS.md`: revision lifecycle, owner approval, rollback, deletion/archive, API, and future Excel import/export contract.
 - `index/`: catalog and lookup documents that help route requests.
 - `structure/`: governance, naming and metadata rules for the knowledge system.
 - `recent-instructions/`: dated, version-controlled summaries of the latest user-approved operating instructions.
