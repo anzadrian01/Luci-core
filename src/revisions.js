@@ -62,7 +62,7 @@ export async function getKnowledgeRevision(db, slug, revisionId) {
 }
 
 export async function listKnowledgeRevisions(db, slug) {
-  const rows = await db.prepare("SELECT revision_id,slug,revision_number,operation,state,change_reason,created_by,created_at,reviewed_by,reviewed_at,activated_at FROM knowledge_item_revisions WHERE slug=? ORDER BY revision_number DESC LIMIT 100").bind(slug).all();
+  const rows = await db.prepare("SELECT revision_id,slug,revision_number,operation,state,before_json,after_json,change_reason,created_by,created_at,reviewed_by,reviewed_at,activated_at FROM knowledge_item_revisions WHERE slug=? ORDER BY revision_number DESC LIMIT 100").bind(slug).all();
   return rows.results || [];
 }
 
