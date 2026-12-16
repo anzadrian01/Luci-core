@@ -5,6 +5,7 @@ import skillSocial from "../knowledge/skill/skill-social-media/SKILL.md";
 import skillBusiness from "../knowledge/skill/skill-business/SKILL.md";
 import skillSecretary from "../knowledge/skill/skill-secretary/SKILL.md";
 import makeTheFilm from "../knowledge/skill/skill-video/make-the-film/SKILL.md";
+import makeTheFilmTooling from "../knowledge/skill/skill-video/make-the-film/TOOLING.md";
 import vercelReactBestPractices from "../knowledge/skill/skill-coding/vercel-react-best-practices/SKILL.md";
 import faqDocs from "../knowledge/faq/FAQ.md";
 import wikiDocs from "../knowledge/wiki/ARCHITECTURE.md";
@@ -22,6 +23,7 @@ export const REPOSITORY_KNOWLEDGE = [
   { kind: "skill", slug: "skill-business", title: "Business Operations", description: "Business planning, customer workflows, operations and reporting.", content: skillBusiness, source_uri: "knowledge/skill/skill-business/SKILL.md" },
   { kind: "skill", slug: "skill-secretary", title: "Executive Secretary", description: "Task intake, prioritization, delegation and follow-through.", content: skillSecretary, source_uri: "knowledge/skill/skill-secretary/SKILL.md" },
   { kind: "skill", slug: "make-the-film", title: "Make the Film", description: "Create short films and motion pieces with original rendering, synchronized picture and sound, iterative workprints, visual review and verified delivery.", content: makeTheFilm, source_uri: "knowledge/skill/skill-video/make-the-film/SKILL.md" },
+  { kind: "wiki", slug: "make-the-film-tooling", title: "Make the Film Tooling Reference", description: "Supplementary rendering, GPU, FFmpeg and audio verification reference for the Make the Film skill.", content: makeTheFilmTooling, source_uri: "knowledge/skill/skill-video/make-the-film/TOOLING.md" },
   { kind: "faq", slug: "core-faq", title: "LUCI Core FAQ", description: "How LUCI Core stores skills, calls multiple models and protects credentials.", content: faqDocs, source_uri: "knowledge/faq/FAQ.md" },
   { kind: "wiki", slug: "core-architecture", title: "LUCI Core Architecture", description: "Responsibilities and boundaries of LUCI Core.", content: wikiDocs, source_uri: "knowledge/wiki/ARCHITECTURE.md" },
   { kind: "wiki", slug: "knowledge-system", title: "LUCI Knowledge System and Operating Rules", description: "LUCI knowledge domains, luci-id, synchronization, retrieval and honest-use rules.", content: knowledgeSystemDocs, source_uri: "knowledge/wiki/KNOWLEDGE-SYSTEM.md" },
