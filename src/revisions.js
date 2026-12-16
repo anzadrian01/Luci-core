@@ -10,7 +10,7 @@ const snapshot = item => item ? ({
   description: item.description || "",
   content: item.content || "",
   status: item.status || "active",
-  metadata: item.metadata_json ? JSON.parse(item.metadata_json) : (item.metadata || {})
+  metadata: item.metadata ?? (item.metadata_json ? JSON.parse(item.metadata_json) : {})
 }) : null;
 
 async function nextRevisionNumber(db, slug) {
