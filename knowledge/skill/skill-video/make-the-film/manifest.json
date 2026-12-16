@@ -1,0 +1,20 @@
+{
+  "slug": "make-the-film",
+  "title": "Make the Film",
+  "description": "Create short films and motion pieces from an open brief, with original rendering, synchronized picture and sound, iterative workprints, visual review, and verified delivery.",
+  "category": "video",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "tags": [
+    "video",
+    "filmmaking",
+    "animation",
+    "motion-graphics",
+    "custom-renderer",
+    "ffmpeg",
+    "sound-design",
+    "workprint"
+  ],
+  "source": "https://github.com/JamesDimachkie/make-the-film",
+  "license": "Apache-2.0"
+}
