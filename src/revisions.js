@@ -35,7 +35,9 @@ export async function createKnowledgeRevision(db, input, current = null, options
   if (operation !== "create" && !current) throw new Error("The current knowledge item was not found.");
   if (operation === "create" && current) throw new Error("This knowledge item already exists.");
   const before = snapshot(current);
-  let after = operation === "delete" ? null : snapshot({ ...input, slug, metadata: input.metadata || {} });
+  let currentMetadata = {};
+  try { currentMetadata = current?.metadata_json ? JSON.parse(current.metadata_json) : {}; } catch {}
+  let after = operation === "delete" ? null : snapshot({ ...(current || {}), ...input, slug, metadata: input.metadata ?? currentMetadata });
   if (operation !== "delete") {
     if (!after?.kind || !after?.title || !after?.content) throw new Error("kind, title and content are required.");
     if (!["skill","wiki","faq","index"].includes(after.kind)) throw new Error("Invalid knowledge kind.");
