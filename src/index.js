@@ -1,7 +1,7 @@
 import { hasCoreAccess, coreAuthConfigured } from "./auth.js";
 import { providerStatus, callProvider, runPanel, runConsensus } from "./providers.js";
 import { REPOSITORY_KNOWLEDGE, syncRepositoryKnowledge, searchKnowledge, listKnowledge, getKnowledgeItem } from "./knowledge.js";
-import { createKnowledgeRevision, listKnowledgeRevisions, approveKnowledgeRevision, rejectKnowledgeRevision, restoreKnowledgeRevision } from "./revisions.js";
+import { createKnowledgeRevision, getKnowledgeRevision, listKnowledgeRevisions, approveKnowledgeRevision, rejectKnowledgeRevision, restoreKnowledgeRevision } from "./revisions.js";
 import { TEST_PAGE } from "./test-page.js";
 let repositorySyncPromise = null;
 async function ensureRepositoryKnowledge(db) {
@@ -189,6 +189,10 @@ export default {
 
         if (parts[1] === "revisions" && parts.length === 2 && method === "GET") {
           return json({ revisions: await listKnowledgeRevisions(db, slug) });
+        }
+        if (parts[1] === "revisions" && parts.length === 3 && method === "GET") {
+          const revision = await getKnowledgeRevision(db, slug, parts[2]);
+          return revision ? json({ revision }) : json({ error: "Revision not found." }, 404);
         }
         if (parts[1] === "revisions" && parts.length === 2 && method === "POST") {
           const body = await readBody(request);
