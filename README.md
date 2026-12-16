@@ -29,8 +29,14 @@ The Core Worker binds only to the existing knowledge database through `KNOWLEDGE
 - `POST /v1/knowledge/sync` — sync repository Markdown into D1.
 - `GET /v1/knowledge/items`, `POST /v1/knowledge/items`, `GET /v1/knowledge/items/:slug`, `PUT /v1/knowledge/items/:slug`, `DELETE /v1/knowledge/items/:slug`.
 - `GET /v1/knowledge/search?q=...`.
+- `GET /v1/knowledge/items/:slug/revisions` and `GET /v1/knowledge/items/:slug/revisions/:revisionId` — revision history and snapshots.
+- `POST /v1/knowledge/items/:slug/revisions/:revisionId/approve|reject|restore` — review or restore revisions. Protected identity and permanent-instruction changes require explicit owner approval.
 
 All `/v1/*` endpoints require `Authorization: Bearer <LUCI_CORE_TOKEN>`.
+
+## Revision management
+
+Identity and permanent instructions are protected records (`luci-identity` and `permanent-instructions`). Their proposed changes are stored with before/after snapshots and remain pending until Adrian explicitly approves the exact revision. Rejection leaves the active version unchanged. Restoring a prior version creates a new revision. Deletion is a soft archive, never a physical removal of revision history. See `knowledge/wiki/IDENTITY-AND-INSTRUCTION-REVISIONS.md` for the full contract. The current change adds the Core API; a user-facing management screen and Excel import/export still need to be integrated into the main LUCI application.
 
 ## Providers
 
@@ -41,7 +47,7 @@ Supported providers: Cloudflare AI Gateway, plus direct Groq, OpenAI, Anthropic,
 1. Connect the `luci-core` Worker to this GitHub repository using Cloudflare Workers Builds, tracking `main`.
 2. Set the Worker secret `LUCI_CORE_TOKEN`. Add only the provider API secrets LUCI intends to use.
 3. Bind the existing D1 database `luci-id` as `KNOWLEDGE_DB`.
-4. Apply the schema in `migrations/0001_knowledge_base.sql` only if the target database does not already have the knowledge tables.
+4. Apply `migrations/0001_knowledge_base.sql` only if the target database does not already have the knowledge tables; apply later numbered migrations to an existing database.
 5. Deploy from the repository, then call `POST /v1/knowledge/sync` with the bearer token.
 6. Add a Service Binding from `offic8luci` to Worker `luci-core`, binding name `LUCI_CORE`, and configure the same token as `LUCI_CORE_TOKEN` on the main Worker.
 
