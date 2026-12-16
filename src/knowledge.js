@@ -10,6 +10,7 @@ import vercelReactBestPractices from "../knowledge/skill/skill-coding/vercel-rea
 import faqDocs from "../knowledge/faq/FAQ.md";
 import wikiDocs from "../knowledge/wiki/ARCHITECTURE.md";
 import knowledgeSystemDocs from "../knowledge/wiki/KNOWLEDGE-SYSTEM.md";
+import permanentInstructionsDocs from "../knowledge/wiki/PERMANENT-INSTRUCTIONS.md";
 import indexDocs from "../knowledge/index/CATALOG.md";
 import structureDocs from "../knowledge/structure/STRUCTURE.md";
 import recentInstructions from "../knowledge/recent-instructions/2026-12-15-knowledge-architecture.md";
@@ -27,6 +28,7 @@ export const REPOSITORY_KNOWLEDGE = [
   { kind: "faq", slug: "core-faq", title: "LUCI Core FAQ", description: "How LUCI Core stores skills, calls multiple models and protects credentials.", content: faqDocs, source_uri: "knowledge/faq/FAQ.md" },
   { kind: "wiki", slug: "core-architecture", title: "LUCI Core Architecture", description: "Responsibilities and boundaries of LUCI Core.", content: wikiDocs, source_uri: "knowledge/wiki/ARCHITECTURE.md" },
   { kind: "wiki", slug: "knowledge-system", title: "LUCI Knowledge System and Operating Rules", description: "LUCI knowledge domains, luci-id, synchronization, retrieval and honest-use rules.", content: knowledgeSystemDocs, source_uri: "knowledge/wiki/KNOWLEDGE-SYSTEM.md" },
+  { kind: "wiki", slug: "permanent-instructions", title: "LUCI Permanent Instructions Policy", description: "How LUCI must save, catalog, sync and apply Adrian’s durable instructions in the canonical wiki.", content: permanentInstructionsDocs, source_uri: "knowledge/wiki/PERMANENT-INSTRUCTIONS.md" },
   { kind: "index", slug: "core-catalog", title: "Knowledge Catalog", description: "Catalog of top-level knowledge areas and skill categories.", content: indexDocs, source_uri: "knowledge/index/CATALOG.md" },
   { kind: "index", slug: "core-structure", title: "Knowledge Structure", description: "Rules for categorizing and maintaining knowledge records.", content: structureDocs, source_uri: "knowledge/structure/STRUCTURE.md" },
   { kind: "index", slug: "recent-instructions-2026-12-15", title: "Recent Instruction: Knowledge Architecture", description: "Initial direction for separate knowledge folders and multi-AI skill execution.", content: recentInstructions, source_uri: "knowledge/recent-instructions/2026-12-15-knowledge-architecture.md" }
