@@ -4,9 +4,11 @@ import skillResearch from "../knowledge/skill/skill-research/SKILL.md";
 import skillSocial from "../knowledge/skill/skill-social-media/SKILL.md";
 import skillBusiness from "../knowledge/skill/skill-business/SKILL.md";
 import skillSecretary from "../knowledge/skill/skill-secretary/SKILL.md";
+import makeTheFilm from "../knowledge/skill/skill-video/make-the-film/SKILL.md";
 import vercelReactBestPractices from "../knowledge/skill/skill-coding/vercel-react-best-practices/SKILL.md";
 import faqDocs from "../knowledge/faq/FAQ.md";
 import wikiDocs from "../knowledge/wiki/ARCHITECTURE.md";
+import knowledgeSystemDocs from "../knowledge/wiki/KNOWLEDGE-SYSTEM.md";
 import indexDocs from "../knowledge/index/CATALOG.md";
 import structureDocs from "../knowledge/structure/STRUCTURE.md";
 import recentInstructions from "../knowledge/recent-instructions/2026-12-15-knowledge-architecture.md";
@@ -19,8 +21,10 @@ export const REPOSITORY_KNOWLEDGE = [
   { kind: "skill", slug: "skill-social-media", title: "Social Media Operations", description: "Content planning, platform-specific writing and post review.", content: skillSocial, source_uri: "knowledge/skill/skill-social-media/SKILL.md" },
   { kind: "skill", slug: "skill-business", title: "Business Operations", description: "Business planning, customer workflows, operations and reporting.", content: skillBusiness, source_uri: "knowledge/skill/skill-business/SKILL.md" },
   { kind: "skill", slug: "skill-secretary", title: "Executive Secretary", description: "Task intake, prioritization, delegation and follow-through.", content: skillSecretary, source_uri: "knowledge/skill/skill-secretary/SKILL.md" },
+  { kind: "skill", slug: "make-the-film", title: "Make the Film", description: "Create short films and motion pieces with original rendering, synchronized picture and sound, iterative workprints, visual review and verified delivery.", content: makeTheFilm, source_uri: "knowledge/skill/skill-video/make-the-film/SKILL.md" },
   { kind: "faq", slug: "core-faq", title: "LUCI Core FAQ", description: "How LUCI Core stores skills, calls multiple models and protects credentials.", content: faqDocs, source_uri: "knowledge/faq/FAQ.md" },
   { kind: "wiki", slug: "core-architecture", title: "LUCI Core Architecture", description: "Responsibilities and boundaries of LUCI Core.", content: wikiDocs, source_uri: "knowledge/wiki/ARCHITECTURE.md" },
+  { kind: "wiki", slug: "knowledge-system", title: "LUCI Knowledge System and Operating Rules", description: "LUCI knowledge domains, luci-id, synchronization, retrieval and honest-use rules.", content: knowledgeSystemDocs, source_uri: "knowledge/wiki/KNOWLEDGE-SYSTEM.md" },
   { kind: "index", slug: "core-catalog", title: "Knowledge Catalog", description: "Catalog of top-level knowledge areas and skill categories.", content: indexDocs, source_uri: "knowledge/index/CATALOG.md" },
   { kind: "index", slug: "core-structure", title: "Knowledge Structure", description: "Rules for categorizing and maintaining knowledge records.", content: structureDocs, source_uri: "knowledge/structure/STRUCTURE.md" },
   { kind: "index", slug: "recent-instructions-2026-12-15", title: "Recent Instruction: Knowledge Architecture", description: "Initial direction for separate knowledge folders and multi-AI skill execution.", content: recentInstructions, source_uri: "knowledge/recent-instructions/2026-12-15-knowledge-architecture.md" }
