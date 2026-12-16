@@ -5,6 +5,8 @@
 - `skill/`: task-specific instructions, organized into separate `skill-<category>` folders.
 - `faq/`: short answers to recurring questions and product behavior.
 - `wiki/`: longer technical and operating reference pages.
+  - `ARCHITECTURE.md`: Core Worker responsibilities and boundaries.
+  - `KNOWLEDGE-SYSTEM.md`: the `luci-id` knowledge domains, repository sync, retrieval behavior and LUCI operating rules.
 - `index/`: catalog and lookup documents that help route requests.
 - `structure/`: governance, naming and metadata rules for the knowledge system.
 - `recent-instructions/`: dated, version-controlled summaries of the latest user-approved operating instructions.
