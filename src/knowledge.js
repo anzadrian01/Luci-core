@@ -7,6 +7,9 @@ import skillSecretary from "../knowledge/skill/skill-secretary/SKILL.md";
 import makeTheFilm from "../knowledge/skill/skill-video/make-the-film/SKILL.md";
 import makeTheFilmTooling from "../knowledge/skill/skill-video/make-the-film/TOOLING.md";
 import vercelReactBestPractices from "../knowledge/skill/skill-coding/vercel-react-best-practices/SKILL.md";
+import unityGameDevelopment from "../knowledge/skill/skill-unity/unity-game-development/SKILL.md";
+import unityTeamProject from "../knowledge/skill/skill-unity/unity-team-project/SKILL.md";
+import unityReview from "../knowledge/skill/skill-unity/unity-review/SKILL.md";
 import faqDocs from "../knowledge/faq/FAQ.md";
 import wikiDocs from "../knowledge/wiki/ARCHITECTURE.md";
 import knowledgeSystemDocs from "../knowledge/wiki/KNOWLEDGE-SYSTEM.md";
@@ -26,6 +29,9 @@ export const REPOSITORY_KNOWLEDGE = [
   { kind: "skill", slug: "skill-secretary", title: "Executive Secretary", description: "Task intake, prioritization, delegation and follow-through.", content: skillSecretary, source_uri: "knowledge/skill/skill-secretary/SKILL.md" },
   { kind: "skill", slug: "make-the-film", title: "Make the Film", description: "Create short films and motion pieces with original rendering, synchronized picture and sound, iterative workprints, visual review and verified delivery.", content: makeTheFilm, source_uri: "knowledge/skill/skill-video/make-the-film/SKILL.md" },
   { kind: "wiki", slug: "make-the-film-tooling", title: "Make the Film Tooling Reference", description: "Supplementary rendering, GPU, FFmpeg and audio verification reference for the Make the Film skill.", content: makeTheFilmTooling, source_uri: "knowledge/skill/skill-video/make-the-film/TOOLING.md" },
+  { kind: "skill", slug: "skill-unity-game-development", title: "Unity Game Development", description: "Build Unity 6 projects as real, importable files (C# scripts, Editor setup scripts, packages, build steps) without claiming to run the Editor.", content: unityGameDevelopment, source_uri: "knowledge/skill/skill-unity/unity-game-development/SKILL.md", version: "1.0.0", metadata: { domain: "game-development", owner_agent: ["developer", "architect"], tags: ["unity", "game-development", "csharp"] } },
+  { kind: "skill", slug: "skill-unity-team-project", title: "Unity Team Project (multi-agent)", description: "How OFFIC8 agents split one hard Unity project, hand work over with a file contract, review it and package it.", content: unityTeamProject, source_uri: "knowledge/skill/skill-unity/unity-team-project/SKILL.md", version: "1.0.0", metadata: { domain: "game-development", owner_agent: ["secretary", "architect", "developer", "inspector", "social"], tags: ["unity", "game-development", "multi-agent"] } },
+  { kind: "skill", slug: "skill-unity-review", title: "Unity Review (Inspector)", description: "Checklist for reviewing Unity C# code and project plans before the owner opens them in Unity.", content: unityReview, source_uri: "knowledge/skill/skill-unity/unity-review/SKILL.md", version: "1.0.0", metadata: { domain: "quality", owner_agent: ["inspector", "developer"], tags: ["unity", "review", "qa"] } },
   { kind: "faq", slug: "core-faq", title: "LUCI Core FAQ", description: "How LUCI Core stores skills, calls multiple models and protects credentials.", content: faqDocs, source_uri: "knowledge/faq/FAQ.md" },
   { kind: "wiki", slug: "core-architecture", title: "LUCI Core Architecture", description: "Responsibilities and boundaries of LUCI Core.", content: wikiDocs, source_uri: "knowledge/wiki/ARCHITECTURE.md" },
   { kind: "wiki", slug: "knowledge-system", title: "LUCI Knowledge System and Operating Rules", description: "LUCI knowledge domains, luci-id, synchronization, retrieval and honest-use rules.", content: knowledgeSystemDocs, source_uri: "knowledge/wiki/KNOWLEDGE-SYSTEM.md" },
@@ -61,10 +67,10 @@ export async function syncRepositoryKnowledge(db) {
     const itemId = existing?.id || uid();
     await db.prepare(
       "INSERT INTO knowledge_items(id,kind,slug,title,description,content,source_type,source_uri,version,status,metadata_json,created_at,updated_at) " +
-      "VALUES(?,?,?,?,?,?,'repository',?,'1','active','{}',?,?) " +
-      "ON CONFLICT(slug) DO UPDATE SET kind=excluded.kind,title=excluded.title,description=excluded.description,content=excluded.content,source_type='repository',source_uri=excluded.source_uri,version=excluded.version,status='active',updated_at=excluded.updated_at " +
+      "VALUES(?,?,?,?,?,?,'repository',?,?,'active',?,?,?) " +
+      "ON CONFLICT(slug) DO UPDATE SET kind=excluded.kind,title=excluded.title,description=excluded.description,content=excluded.content,source_type='repository',source_uri=excluded.source_uri,version=excluded.version,status='active',metadata_json=json_patch(COALESCE(knowledge_items.metadata_json,'{}'),excluded.metadata_json),updated_at=excluded.updated_at " +
       "WHERE knowledge_items.source_type='repository'"
-    ).bind(itemId,item.kind,item.slug,item.title,item.description,item.content,item.source_uri,timestamp,timestamp).run();
+    ).bind(itemId,item.kind,item.slug,item.title,item.description,item.content,item.source_uri,String(item.version || "1"),JSON.stringify(item.metadata || {}),timestamp,timestamp).run();
     await db.prepare("DELETE FROM knowledge_chunks WHERE item_id=?").bind(itemId).run();
     const chunks = splitChunks(item.content);
     for (let i = 0; i < chunks.length; i++) {

@@ -24,5 +24,9 @@
 - `skill-secretary`: delegation, coordination and synthesis.
 - `skill-video`: video creation and production workflows.
   - `make-the-film`: end-to-end short-film and motion-piece workflow with original rendering, synchronized picture and sound, workprint review and delivery verification; upstream source `JamesDimachkie/make-the-film`, Apache-2.0. Includes `TOOLING.md` for rendering, GPU and FFmpeg reference.
+- `skill-unity`: Unity game and app projects for OFFIC8 agents (each `SKILL.md` names its `owner_agent`, which OFFIC8 uses to copy it to the right agents).
+  - `unity-game-development`: Unity 6 / URP project files, C# rules, Editor setup scripts, no fake `.meta`/scene YAML (Developer, Architect).
+  - `unity-team-project`: splitting one hard Unity project across Secretary, Architect, Developer, Social Media and Inspector with a file contract (multi-agent).
+  - `unity-review`: Inspector checklist for Unity code before the owner opens it.
 
 New skill groups should be added as separate folders with their own `SKILL.md` and `manifest.json`.
