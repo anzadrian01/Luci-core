@@ -1,0 +1,1 @@
+{ "slug": "skill-unity-team-project", "title": "Unity Team Project (multi-agent)", "category": "game-development", "version": "1.0.0", "entry": "SKILL.md", "owner_agent": ["secretary", "architect", "developer", "inspector", "social"], "tags": ["unity", "game-development", "multi-agent"] }
